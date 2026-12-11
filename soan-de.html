@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Soạn đề – Ôn Tập Trắc Nghiệm</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="index.html"><span class="brand-logo">✓</span><span class="name" data-sitename></span></a>
+      <nav class="nav">
+        <a href="index.html">Kho đề</a>
+        <a href="soan-de.html" class="active">Soạn đề</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container editor-layout">
+    <aside class="card side">
+      <button class="btn btn-primary" style="width:100%;margin-bottom:12px" id="btnNew">＋ Tạo đề mới</button>
+      <h3>Danh sách đề (<span id="cnt">0</span>)</h3>
+      <div id="qlist"></div>
+    </aside>
+
+    <main>
+      <div class="notice">
+        💾 Mọi thay đổi được <b>tự lưu tạm trên trình duyệt này</b>. Soạn xong, bấm <b>“Tải file quizzes.js”</b> rồi chép file đó
+        đè lên <code>quizzes.js</code> của trang web và đưa lên mạng (xem HUONG-DAN.md).
+      </div>
+      <div class="card toolbar">
+        <button class="btn btn-primary" id="btnExport">⬇ Tải file quizzes.js</button>
+        <button class="btn" id="btnImport">⬆ Mở file quizzes.js</button>
+        <button class="btn" id="btnRestore" title="Bỏ bản nháp, lấy lại dữ liệu trong quizzes.js">↺ Lấy lại dữ liệu đang đăng</button>
+        <input type="file" id="fileImport" accept=".js,.json" class="hidden">
+        <input type="file" id="fileImg" accept="image/*" class="hidden">
+      </div>
+      <div id="editor"></div>
+    </main>
+  </div>
+
+  <div class="modal-back hidden" id="modalImport">
+    <div class="card modal">
+      <h2 style="margin-top:0">📋 Nhập nhanh câu hỏi từ văn bản</h2>
+      <p class="muted" style="margin-top:0">Dán câu hỏi từ Word theo mẫu dưới đây. Mỗi câu bắt đầu bằng “Câu …”.</p>
+      <details>
+        <summary style="cursor:pointer;font-weight:600">Xem mẫu cách viết</summary>
+<pre>Câu 1: Thủ đô của Việt Nam là?
+A. TP Hồ Chí Minh
+*B. Hà Nội            ← dấu * trước đáp án đúng (hoặc viết dòng "Đáp án: B")
+C. Đà Nẵng
+D. Huế
+Giải thích: Hà Nội là thủ đô của nước Việt Nam.
+
+Câu 2: Các phát biểu sau đúng hay sai?
+a) Nước sôi ở 100°C (ở áp suất thường). (Đ)
+b) Mặt Trời quay quanh Trái Đất. (S)
+c) ... (Đ)
+d) ... (S)
+
+Câu 3: Tính 12 + 15.
+Đáp án: 27
+(nhiều đáp án được chấp nhận thì ngăn bằng dấu | , ví dụ: Đáp án: 0,5 | 1/2)</pre>
+      </details>
+      <textarea class="input" id="importText" rows="14" placeholder="Dán câu hỏi vào đây..."></textarea>
+      <div id="importInfo" class="muted" style="margin:8px 0"></div>
+      <div class="actions">
+        <button class="btn btn-primary" id="btnDoImport">Thêm vào đề</button>
+        <button class="btn" id="btnCloseImport">Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="quizzes.js"></script>
+  <script src="common.js"></script>
+  <script src="soan-de.js"></script>
+</body>
+</html>
