@@ -17,9 +17,11 @@ Tất cả là web tĩnh (HTML + JavaScript), **không cần máy chủ, không 
 1. Mở `soan-de.html`, bấm **＋ Tạo đề mới**, điền tên đề, lớp, môn, thời gian.
 2. Thêm câu hỏi bằng các nút **＋ Câu 4 lựa chọn / Đúng-Sai / Trả lời ngắn**, hoặc bấm **📋 Nhập nhanh từ văn bản** để dán nhiều câu từ Word cùng lúc.
 3. Công thức Toán: viết giữa hai dấu `$`, ví dụ `$\frac{3}{4}$`, `$x^2$`, `$\sqrt{2}$`, `$60^\circ$`.
-4. Ảnh: dán link ảnh, hoặc bấm **🖼 Tải ảnh lên** (ảnh tự thu nhỏ và lưu luôn trong đề).
-5. Bấm **👁 Xem thử** để làm thử đề như học sinh.
-6. Soạn xong, bấm **⬇ Tải file quizzes.js**, rồi chép file vừa tải đè lên `quizzes.js`.
+4. Bảng số liệu: mỗi dòng của bảng bắt đầu bằng dấu `|`, các ô ngăn bằng `|`, dòng đầu là tiêu đề. Ví dụ:
+   `| Năm | 2020 | 2025 |` rồi xuống dòng `| Sản lượng | 10 | 12 |`.
+5. Ảnh: dán link ảnh, hoặc bấm **🖼 Tải ảnh lên** (ảnh tự thu nhỏ và lưu luôn trong đề).
+6. Bấm **👁 Xem thử** để làm thử đề như học sinh.
+7. Soạn xong, bấm **⬇ Tải file quizzes.js**, rồi chép file vừa tải đè lên `quizzes.js`.
 
 > Bản nháp được tự lưu trên trình duyệt đang dùng. Nếu đổi máy hoặc xóa dữ liệu trình duyệt thì bản nháp mất,
 > vì vậy hãy luôn **tải file quizzes.js** về sau mỗi lần soạn. Muốn soạn tiếp ở máy khác: bấm **⬆ Mở file quizzes.js**.

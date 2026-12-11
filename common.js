@@ -29,8 +29,29 @@ function esc(s) {
   return String(s == null ? "" : s).replace(/[&<>"']/g, c =>
     ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 }
-// Văn bản có xuống dòng; công thức $...$ được KaTeX hiển thị sau khi chèn vào trang
-function rich(s) { return esc(s).replace(/\n/g, "<br>"); }
+// Văn bản có xuống dòng; công thức $...$ được KaTeX hiển thị sau khi chèn vào trang.
+// Các dòng bắt đầu bằng | được hiển thị thành bảng (dòng đầu là tiêu đề), ví dụ:
+// | Năm | 2020 | 2025 |
+// | Sản lượng | 10 | 12 |
+function rich(s) {
+  // Gom các dòng liền nhau thành từng khối: khối chữ hoặc khối bảng
+  const blocks = [];
+  String(s == null ? "" : s).split("\n").forEach(line => {
+    const type = /^\s*\|/.test(line) ? "tbl" : "txt";
+    const last = blocks[blocks.length - 1];
+    if (last && last.type === type) last.lines.push(line);
+    else blocks.push({ type, lines: [line] });
+  });
+  return blocks.map(b => {
+    if (b.type === "txt") return b.lines.map(esc).join("<br>");
+    const rows = b.lines.map((r, i) => {
+      const tag = i === 0 ? "th" : "td";
+      const cells = r.trim().replace(/^\||\|$/g, "").split("|");
+      return "<tr>" + cells.map(c => `<${tag}>${esc(c.trim())}</${tag}>`).join("") + "</tr>";
+    });
+    return `<div class="qtable-wrap"><table class="qtable">${rows.join("")}</table></div>`;
+  }).join("");
+}
 
 function renderMath(el) {
   if (!el || !window.renderMathInElement) return;

@@ -189,6 +189,11 @@ footer.site-footer { text-align: center; color: var(--muted); padding: 30px 0 40
 .tfb.hint { border-color: var(--ok); color: var(--ok); }
 .short-input { max-width: 320px; }
 
+.qtable-wrap { overflow-x: auto; margin: 10px 0; }
+.qtable { border-collapse: collapse; font-size: .92rem; min-width: 100%; }
+.qtable th, .qtable td { border: 1px solid #d9d7ee; padding: 6px 10px; text-align: center; }
+.qtable th { background: var(--primary-soft); }
+.qtable td:first-child, .qtable th:first-child { text-align: left; font-weight: 600; }
 .explain { margin-top: 12px; padding: 12px 14px; border-radius: 12px; background: #f7f6ff; border-left: 4px solid var(--primary-2); font-size: .95rem; }
 .verdict { margin-left: auto; font-weight: 800; font-size: .9rem; white-space: nowrap; }
 .verdict.ok { color: var(--ok); }
